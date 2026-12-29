@@ -1,17 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
-
-<svg xmlns="http://www.w3.org/2000/svg" style="display:none;">
-  <symbol id="whatsapp-icon" viewBox="0 0 360 362">
-    <path fill-rule="evenodd" clip-rule="evenodd"
-      d="M307.546 52.5655C273.709 18.685 228.706 0.0171895 180.756 0C81.951 0 1.53846 80.404 1.50408 179.235C1.48689 210.829 9.74646 241.667 25.4319 268.844L0 361.736L95.0236 336.811C121.203 351.096 150.683 358.616 180.679 358.625H180.756C279.544 358.625 359.966 278.212 360 179.381C360.017 131.483 341.392 86.4547 307.546 52.5741V52.5655ZM180.756 328.354H180.696C153.966 328.346 127.744 321.16 104.865 307.589L99.4242 304.358L43.034 319.149L58.0834 264.168L54.5423 258.53C39.6304 234.809 31.749 207.391 31.7662 179.244C31.8006 97.1036 98.6334 30.2707 180.817 30.2707C220.61 30.2879 258.015 45.8015 286.145 73.9665C314.276 102.123 329.755 139.562 329.738 179.364C329.703 261.513 262.871 328.346 180.756 328.346V328.354ZM262.475 216.777C257.997 214.534 235.978 203.704 231.869 202.209C227.761 200.713 224.779 199.966 221.796 204.452C218.814 208.939 210.228 219.029 207.615 222.011C205.002 225.002 202.389 225.372 197.911 223.128C193.434 220.885 179.003 216.158 161.891 200.902C148.578 189.024 139.587 174.362 136.975 169.875C134.362 165.389 136.7 162.965 138.934 160.739C140.945 158.728 143.412 155.505 145.655 152.892C147.899 150.279 148.638 148.406 150.133 145.423C151.629 142.432 150.881 139.82 149.764 137.576C148.646 135.333 139.691 113.287 135.952 104.323C132.316 95.5909 128.621 96.777 125.879 96.6309C123.266 96.5019 120.284 96.4762 117.293 96.4762C114.302 96.4762 109.454 97.5935 105.346 102.08C101.238 106.566 89.6691 117.404 89.6691 139.441C89.6691 161.478 105.716 182.785 107.959 185.776C110.202 188.767 139.544 234.001 184.469 253.408C195.153 258.023 203.498 260.782 210.004 262.845C220.731 266.257 230.494 265.776 238.212 264.624C246.816 263.335 264.71 253.786 268.44 243.326C272.17 232.866 272.17 223.893 271.053 222.028C269.936 220.163 266.945 219.037 262.467 216.794L262.475 216.777Z"
-      fill="#25D366" />
-  </symbol>
-</svg>
-
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>RSA Conventions</title>
 
   <style>
@@ -24,146 +15,148 @@
       --focus: #1a73e8;
       --required: #d93025;
       --accent: #673ab7;
-      /* Google Forms purple */
     }
 
     * {
       box-sizing: border-box;
+      min-width: 0;
+    }
+
+    html,
+    body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
     }
 
     body {
       margin: 15px;
       background: var(--bg);
-      font-family: Arial, Helvetica, sans-serif;
       color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
       line-height: 1.6;
     }
 
-    /* ===== Layout ===== */
-
     .form-body,
     .card {
+      width: 100%;
       max-width: 640px;
       margin: 24px auto;
-      background: var(--card);
       padding: 24px 20px 32px;
-      /* reduced side padding */
+      background: var(--card);
       border-radius: 8px;
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
     }
 
     .hidden {
-      display: none;
+      display: none !important;
     }
-
-    /* ===== Header ===== */
 
     .header-bar {
       height: 12px;
+      margin: -24px -20px 24px;
       background: var(--accent);
       border-radius: 8px 8px 0 0;
-      margin: -24px -20px 24px -20px;
-
     }
 
     .header h1 {
+      margin: 0 0 8px;
+      padding: 10px;
       font-size: 26px;
       font-weight: 500;
-      padding: 10px 10px 10px;
-      margin: 0 0 8px 0;
       text-align: center;
     }
 
     .header p {
-      font-size: 14px;
-      color: var(--muted);
       margin: 6px 0;
+      color: var(--muted);
+      font-size: 14px;
       text-align: center;
     }
 
     .required-note {
-      font-size: 13px;
-      color: var(--required);
       margin-top: 12px;
+      color: var(--required);
+      font-size: 13px;
       text-align: center;
     }
 
     .divider {
       height: 1px;
-      background: var(--line);
       margin: 24px 0;
+      background: var(--line);
     }
-
-    /* ===== Questions ===== */
 
     .question {
       margin-bottom: 32px;
     }
 
     .label {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 8px;
       font-size: 15px;
       font-weight: 600;
-      margin-bottom: 8px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+    }
+
+    .label > span:first-child {
+      min-width: 0;
+      overflow-wrap: anywhere;
     }
 
     .required {
-      color: var(--required);
       margin-left: 4px;
+      color: var(--required);
     }
 
     .note {
-      font-size: 13px;
-      color: var(--muted);
       margin-top: 4px;
+      color: var(--muted);
+      font-size: 13px;
     }
-
-    /* ===== Inputs ===== */
 
     input[type="text"],
     input[type="email"],
-    input[type="number"] {
+    input[type="number"],
+    textarea {
       width: 100%;
+      padding: 12px;
       border: 1px solid var(--line);
       border-radius: 4px;
-      padding: 12px;
-      font-size: 15px;
+      background: #ffffff;
+      font: inherit;
       transition: border 0.2s ease, box-shadow 0.2s ease;
-      background: #fff;
     }
 
-    input:focus {
+    input:focus,
+    textarea:focus {
       border-color: var(--focus);
       outline: none;
       box-shadow: 0 0 0 2px rgba(26, 115, 232, 0.2);
     }
 
-    /* ===== Options ===== */
-
     .option {
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       margin: 10px 0;
       font-size: 15px;
     }
 
     .option input {
-      margin-right: 10px;
+      flex: 0 0 auto;
+      margin: 4px 10px 0 0;
       accent-color: var(--accent);
     }
 
-    /* ===== Buttons ===== */
-
     button {
       display: inline-block;
-      padding: 12px 24px;
       margin-top: 16px;
-      background: var(--accent);
-      color: #fff;
-      border: none;
+      padding: 12px 24px;
+      border: 0;
       border-radius: 4px;
+      background: var(--accent);
+      color: #ffffff;
       font-size: 15px;
       font-weight: 600;
       cursor: pointer;
@@ -179,12 +172,10 @@
       cursor: not-allowed;
     }
 
-    /* ===== Review Page ===== */
-
     #reviewView h2 {
+      margin-bottom: 24px;
       font-size: 22px;
       font-weight: 500;
-      margin-bottom: 24px;
       text-align: center;
     }
 
@@ -203,54 +194,141 @@
 
     .row span {
       font-weight: 500;
+      text-align: right;
+      overflow-wrap: anywhere;
     }
-
-    /* ===== Errors ===== */
 
     .error {
       margin-top: 6px;
-      font-size: 13px;
       color: var(--required);
+      font-size: 13px;
     }
 
     .question.invalid input {
       border-color: var(--required);
     }
 
-    /* ===== Confirmation ===== */
-
     #confirmView .content {
       text-align: center;
     }
 
     #confirmView h2 {
-      font-size: 24px;
       margin-bottom: 16px;
+      font-size: 24px;
     }
 
     #confirmView p {
-      font-size: 15px;
       margin: 10px 0;
+      font-size: 15px;
     }
 
-    /* ===== Mobile Optimization ===== */
+    .appVersion {
+      position: fixed;
+      right: 12px;
+      bottom: 8px;
+      margin: 0;
+      color: #888888;
+      font-size: 12px;
+      opacity: 0.7;
+      pointer-events: none;
+    }
+
+    .help-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 18px;
+      height: 18px;
+      margin-left: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: bold;
+      cursor: pointer;
+      flex: 0 0 auto;
+    }
+
+    #helpModal {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0, 0, 0, 0.5);
+    }
+
+    #helpModal .box {
+      width: 90%;
+      max-width: 420px;
+      padding: 24px;
+      border-radius: 8px;
+      background: #ffffff;
+      text-align: left;
+    }
+
+    #helpModal h3 {
+      margin-top: 0;
+    }
+
+    #helpModal button {
+      margin-top: 18px;
+    }
+
+    .fixed-textarea {
+      resize: none;
+    }
+
+    .whatsapp-icon {
+      width: 18px;
+      height: 18px;
+      vertical-align: middle;
+    }
+
+    .whatsapp-link {
+      text-decoration: none;
+    }
+
+    .responsible-box {
+      width: 100%;
+      max-width: 100%;
+      margin: 24px auto 0;
+      text-align: center;
+    }
+
+    .responsible-box a {
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    .responsible-box > div {
+      max-width: 100%;
+      overflow-wrap: anywhere;
+    }
 
     @media (max-width: 600px) {
-      .form-body {
-        padding: 20px 16px 30px;
+      body {
+        margin: 0;
       }
 
       .form-body,
       .card {
+        width: 100%;
+        min-width: 0;
+        padding: 20px 16px 30px; 
+      }
+
+      .form-body,
+      .card {
+        max-width: 100%;
         border-radius: 0;
         box-shadow: none;
-        max-width: 100%;
       }
 
       .header-bar {
+        margin: -20px -16px 24px;
         border-radius: 0;
-        margin: -24px 0 24px 0;
-
       }
 
       .header h1 {
@@ -263,15 +341,10 @@
 
       input[type="text"],
       input[type="email"],
-      input[type="number"] {
-        width: 100%;
-        border: 1px solid var(--line);
-        border-radius: 4px;
+      input[type="number"],
+      textarea {
         padding: 12px;
         font-size: 20px;
-        /* was 15px */
-        transition: border 0.2s ease, box-shadow 0.2s ease;
-        background: #fff;
       }
 
       .option {
@@ -288,99 +361,38 @@
         padding: 14px 0;
       }
 
-      .row strong {
+      .row strong,
+      .row span {
         display: block;
-        font-size: 14px;
-        color: var(--muted);
+        text-align: left;
+      }
+
+      .row strong {
         margin-bottom: 4px;
+        color: var(--muted);
+        font-size: 14px;
       }
 
       .row span {
-        display: block;
+        color: var(--text);
         font-size: 17px;
         font-weight: 600;
-        color: var(--text);
       }
-    }
-
-    .appVersion {
-      text-align: right;
-      position: fixed;
-      bottom: 8px;
-      right: 12px;
-      font-size: 12px;
-      color: #888;
-      opacity: 0.7;
-      pointer-events: none;
-    }
-
-    /* Help icon */
-
-    .help-icon {
-      display: inline-flex;
-      justify-content: center;
-      align-items: center;
-      width: 18px;
-      height: 18px;
-      margin-left: 6px;
-      font-size: 12px;
-      font-weight: bold;
-      border-radius: 50%;
-      background: var(--accent);
-      color: white;
-      cursor: pointer;
-    }
-
-    /* Help modal */
-
-    #helpModal {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.5);
-      display: none;
-      justify-content: center;
-      align-items: center;
-      z-index: 999;
-    }
-
-    #helpModal .box {
-      background: white;
-      max-width: 420px;
-      width: 90%;
-      padding: 24px;
-      border-radius: 8px;
-      text-align: left;
-    }
-
-    #helpModal h3 {
-      margin-top: 0;
-    }
-
-    #helpModal button {
-      margin-top: 18px;
-    }
-
-    textarea {
-      width: 100%;
-      padding: 8px;
-      font-size: 14px;
-    }
-
-    .fixed-textarea {
-      resize: none;
-    }
-
-    .whatsapp-icon {
-      width: 18px;
-      height: 18px;
     }
   </style>
 </head>
 
 <body>
-  <p class="appVersion">Version 4.0</p>
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none;">
+    <symbol id="whatsapp-icon" viewBox="0 0 360 362">
+      <path fill-rule="evenodd" clip-rule="evenodd"
+        d="M307.546 52.5655C273.709 18.685 228.706 0.0171895 180.756 0C81.951 0 1.53846 80.404 1.50408 179.235C1.48689 210.829 9.74646 241.667 25.4319 268.844L0 361.736L95.0236 336.811C121.203 351.096 150.683 358.616 180.679 358.625H180.756C279.544 358.625 359.966 278.212 360 179.381C360.017 131.483 341.392 86.4547 307.546 52.5741V52.5655ZM180.756 328.354H180.696C153.966 328.346 127.744 321.16 104.865 307.589L99.4242 304.358L43.034 319.149L58.0834 264.168L54.5423 258.53C39.6304 234.809 31.749 207.391 31.7662 179.244C31.8006 97.1036 98.6334 30.2707 180.817 30.2707C220.61 30.2879 258.015 45.8015 286.145 73.9665C314.276 102.123 329.755 139.562 329.738 179.364C329.703 261.513 262.871 328.346 180.756 328.346V328.354ZM262.475 216.777C257.997 214.534 235.978 203.704 231.869 202.209C227.761 200.713 224.779 199.966 221.796 204.452C218.814 208.939 210.228 219.029 207.615 222.011C205.002 225.002 202.389 225.372 197.911 223.128C193.434 220.885 179.003 216.158 161.891 200.902C148.578 189.024 139.587 174.362 136.975 169.875C134.362 165.389 136.7 162.965 138.934 160.739C140.945 158.728 143.412 155.505 145.655 152.892C147.899 150.279 148.638 148.406 150.133 145.423C151.629 142.432 150.881 139.82 149.764 137.576C148.646 135.333 139.691 113.287 135.952 104.323C132.316 95.5909 128.621 96.777 125.879 96.6309C123.266 96.5019 120.284 96.4762 117.293 96.4762C114.302 96.4762 109.454 97.5935 105.346 102.08C101.238 106.566 89.6691 117.404 89.6691 139.441C89.6691 161.478 105.716 182.785 107.959 185.776C110.202 188.767 139.544 234.001 184.469 253.408C195.153 258.023 203.498 260.782 210.004 262.845C220.731 266.257 230.494 265.776 238.212 264.624C246.816 263.335 264.71 253.786 268.44 243.326C272.17 232.866 272.17 223.893 271.053 222.028C269.936 220.163 266.945 219.037 262.467 216.794L262.475 216.777Z"
+        fill="#25D366" />
+    </symbol>
+  </svg>
 
-  <!-- FORM -->
+  <p class="appVersion">Version 4.5</p>
+
   <main id="formView">
     <div class="header-bar"></div>
 
@@ -390,14 +402,10 @@
       <p><br>If you wish to attend more than one convention, please fill in an additional form.</p>
     </div>
 
-    <div class="required-note">
-      * Indicates required question
-    </div>
-
+    <div class="required-note">* Indicates required question</div>
     <div class="divider"></div>
 
     <div class="content form-body">
-
       <div class="question" id="q-surname">
         <div class="label">
           <span>Surname<span class="required">*</span></span>
@@ -424,16 +432,13 @@
         <input id="age" type="text" placeholder="Type your age here">
       </div>
 
-      <!-- YES / NO -->
       <div class="question" id="q-sleep">
         <div class="label">
           <span>Sleep on grounds?<span class="required">*</span></span>
           <span class="help-icon" onclick="openHelp('sleep')">?</span>
         </div>
-
-
-        <label class="option"><input type="radio" name="sleep" value="Yes"> Yes</label>
-        <label class="option"><input type="radio" name="sleep" value="No"> No</label>
+        <label class="option"><input type="radio" name="sleep" value="Yes">Yes</label>
+        <label class="option"><input type="radio" name="sleep" value="No">No</label>
         <div class="error hidden"></div>
       </div>
 
@@ -442,20 +447,17 @@
           <span>Using a caravan/tent?</span>
           <span class="help-icon" onclick="openHelp('caravan')">?</span>
         </div>
-
-
-        <label class="option"><input type="radio" name="caravan" value="Yes"> Yes</label>
-        <label class="option"><input type="radio" name="caravan" value="No"> No</label>
+        <label class="option"><input type="radio" name="caravan" value="Yes">Yes</label>
+        <label class="option"><input type="radio" name="caravan" value="No">No</label>
       </div>
 
-      <!-- DAYS -->
       <div class="question" id="q-thu">
         <div class="label">
           <span>Attending Thursday?<span class="required">*</span></span>
           <span class="help-icon" onclick="openHelp('thu')">?</span>
         </div>
-        <label class="option"><input type="radio" name="thu" value="Yes"> Yes</label>
-        <label class="option"><input type="radio" name="thu" value="No"> No</label>
+        <label class="option"><input type="radio" name="thu" value="Yes">Yes</label>
+        <label class="option"><input type="radio" name="thu" value="No">No</label>
         <div class="error hidden"></div>
       </div>
 
@@ -464,8 +466,8 @@
           <span>Attending Friday?<span class="required">*</span></span>
           <span class="help-icon" onclick="openHelp('fri')">?</span>
         </div>
-        <label class="option"><input type="radio" name="fri" value="Yes"> Yes</label>
-        <label class="option"><input type="radio" name="fri" value="No"> No</label>
+        <label class="option"><input type="radio" name="fri" value="Yes">Yes</label>
+        <label class="option"><input type="radio" name="fri" value="No">No</label>
         <div class="error hidden"></div>
       </div>
 
@@ -474,8 +476,8 @@
           <span>Attending Saturday?<span class="required">*</span></span>
           <span class="help-icon" onclick="openHelp('sat')">?</span>
         </div>
-        <label class="option"><input type="radio" name="sat" value="Yes"> Yes</label>
-        <label class="option"><input type="radio" name="sat" value="No"> No</label>
+        <label class="option"><input type="radio" name="sat" value="Yes">Yes</label>
+        <label class="option"><input type="radio" name="sat" value="No">No</label>
         <div class="error hidden"></div>
       </div>
 
@@ -484,8 +486,8 @@
           <span>Attending Sunday?<span class="required">*</span></span>
           <span class="help-icon" onclick="openHelp('sun')">?</span>
         </div>
-        <label class="option"><input type="radio" name="sun" value="Yes"> Yes</label>
-        <label class="option"><input type="radio" name="sun" value="No"> No</label>
+        <label class="option"><input type="radio" name="sun" value="Yes">Yes</label>
+        <label class="option"><input type="radio" name="sun" value="No">No</label>
         <div class="error hidden"></div>
       </div>
 
@@ -494,8 +496,8 @@
           <span>Name on working list?<span class="required">*</span></span>
           <span class="help-icon" onclick="openHelp('list')">?</span>
         </div>
-        <label class="option"><input type="radio" name="list" value="Yes"> Yes</label>
-        <label class="option"><input type="radio" name="list" value="No"> No</label>
+        <label class="option"><input type="radio" name="list" value="Yes">Yes</label>
+        <label class="option"><input type="radio" name="list" value="No">No</label>
         <div class="error hidden"></div>
       </div>
 
@@ -512,8 +514,8 @@
           <span>Help on Big preps day?<span class="required">*</span></span>
           <span class="help-icon" onclick="openHelp('prep')">?</span>
         </div>
-        <label class="option"><input type="radio" name="prep" value="Yes"> Yes</label>
-        <label class="option"><input type="radio" name="prep" value="No"> No</label>
+        <label class="option"><input type="radio" name="prep" value="Yes">Yes</label>
+        <label class="option"><input type="radio" name="prep" value="No">No</label>
         <div class="error hidden"></div>
       </div>
 
@@ -522,8 +524,8 @@
           <span>Gender<span class="required">*</span></span>
           <span class="help-icon" onclick="openHelp('gender')">?</span>
         </div>
-        <label class="option"><input type="radio" name="gender" value="Male"> Male</label>
-        <label class="option"><input type="radio" name="gender" value="Female"> Female</label>
+        <label class="option"><input type="radio" name="gender" value="Male">Male</label>
+        <label class="option"><input type="radio" name="gender" value="Female">Female</label>
         <div class="error hidden"></div>
       </div>
 
@@ -532,23 +534,22 @@
           <span>Staying for evening meals?<span class="required">*</span></span>
           <span class="help-icon" onclick="openHelp('meals')">?</span>
         </div>
-        <label class="option"><input type="radio" name="meals" value="Yes"> Yes</label>
-        <label class="option"><input type="radio" name="meals" value="No"> No</label>
+        <label class="option"><input type="radio" name="meals" value="Yes">Yes</label>
+        <label class="option"><input type="radio" name="meals" value="No">No</label>
         <div class="error hidden"></div>
       </div>
 
-      <!-- CONVENTION -->
       <div class="question" id="q-convention">
         <div class="label">
           <span>Which convention will you attend?<span class="required">*</span></span>
           <span class="help-icon" onclick="openHelp('convention')">?</span>
         </div>
         <label class="option"><input type="radio" name="convention" value="Gqeberha">Gqeberha (3-6 Dec)</label>
-        <label class="option"><input type="radio" name="convention" value="Cape #1"> Cape #1 (3-6 Dec)</label>
+        <label class="option"><input type="radio" name="convention" value="Cape #1">Cape #1 (3-6 Dec)</label>
         <label class="option"><input type="radio" name="convention" value="Cape #2">Cape #2 (10-13 Dec)</label>
         <label class="option"><input type="radio" name="convention" value="Durban">Durban (10-13 Dec)</label>
-        <label class="option"><input type="radio" name="convention" value="Pretoria #1"> Pretoria #1 (17-20 Dec)</label>
-        <label class="option"><input type="radio" name="convention" value="Pretoria #2"> Pretoria #2 (24-27 Dec)</label>
+        <label class="option"><input type="radio" name="convention" value="Pretoria #1">Pretoria #1 (17-20 Dec)</label>
+        <label class="option"><input type="radio" name="convention" value="Pretoria #2">Pretoria #2 (24-27 Dec)</label>
         <label class="option"><input type="radio" name="convention" value="Bloemfontein">Bloemfontein (24-27 Dec)</label>
         <div class="error hidden"></div>
       </div>
@@ -580,560 +581,637 @@
       </div>
 
       <button type="button" onclick="goToReview()">Review</button>
-
     </div>
-
   </main>
 
-  <!-- REVIEW -->
   <main id="reviewView" class="card hidden">
     <div class="content">
       <h2>Review your attendance information</h2>
       <div id="reviewContent"></div>
-
       <button id="backBtn" type="button" onclick="goBack()">Back</button>
       <button id="submitBtn" type="button" onclick="submitForm()">Submit</button>
     </div>
   </main>
 
-  <!-- CONFIRMATION -->
   <main id="confirmView" class="card hidden">
     <div class="content">
       <h2>Submission successful</h2>
       <p>Your registration has been submitted.</p>
-      <p>You will receive a confirmation email in the next 24 hours. Please notify the responsible brother if you do not
-        receive any confirmation email.</p>
-      <p>If you find that you have made a mistake while filling in your attendance form or if you would like to change
-        any of the information or if you will not be attending anymore, please notify the responsible brother. (See
-        contact details below)</p>
+      <p>You will receive a confirmation email in the next 24 hours. Please notify the responsible brother if you do not receive any confirmation email.</p>
+      <p>If you find that you have made a mistake while filling in your attendance form or if you would like to change any of the information or if you will not be attending anymore, please notify the responsible brother. (See contact details below)</p>
       <p>Thank you.</p>
+      <p id="successMessage"></p>
 
-      <button type="button" onclick="startNewForm()">
-     Submit another form
-   </button>
+      <button type="button" id="editRegistrationBtn" onclick="editRegistration()">Edit My Registration</button>
+      <button type="button" id="submitAnotherFormBtn" onclick="startNewForm()">Submit another form</button>
 
       <div id="responsibleContact" style="margin-top:25px;"></div>
-
     </div>
   </main>
 
   <script>
-  const VALIDATION_ENABLED = true; // ← set to true when ready
-  const el = id => document.getElementById(id);
-  const yn = name => document.querySelector(`input[name="${name}"]:checked`)?.value || '';
+    const VALIDATION_ENABLED = true;
+    const el = id => document.getElementById(id);
+    const yn = name => document.querySelector(`input[name="${name}"]:checked`)?.value || '';
 
-  let data = {};
+    let data = {};
+    let editToken = null;
+    let editMode = false;
 
+    const serverEditToken = '<?= editToken ?>';
 
-function showResponsibleBrothers() {
-  const container = el("responsibleContact");
+    const helpContent = {
+      surname: {
+        title: 'Surname',
+        text: 'Enter your family name exactly as you normally use it.'
+      },
+      name: {
+        title: 'Name',
+        text: 'Enter only your first name. Do not include middle names.'
+      },
+      sleep: {
+        title: 'Sleep on grounds',
+        text: 'Select Yes if you will stay overnight at the convention grounds.'
+      },
+      caravan: {
+        title: 'Caravan or Tent',
+        text: 'Select Yes if you will bring a caravan or tent.'
+      },
+      meals: {
+        title: 'Evening meals',
+        text: 'Select Yes if you plan to stay for the evening meals at convention.'
+      },
+      age: {
+        title: 'Age',
+        text: 'Enter your age in years. Age is used to help assign suitable duties. Technical tasks are generally not assigned to children, and physically demanding tasks are usually not assigned to the elderly.'
+      },
+      thu: {
+        title: 'Thursday',
+        text: 'Select Yes if you will attend the Thursday meetings.'
+      },
+      fri: {
+        title: 'Friday',
+        text: 'Select Yes if you will attend the Friday meetings.'
+      },
+      sat: {
+        title: 'Saturday',
+        text: 'Select Yes if you will attend the Saturday meetings.'
+      },
+      sun: {
+        title: 'Sunday',
+        text: 'Select Yes if you will attend the Sunday meetings.'
+      },
+      list: {
+        title: 'Working list',
+        text: 'Select Yes if you wish to have a convention duty.'
+      },
+      job: {
+        title: 'Job preference',
+        text: 'If you have a preferred duty, enter it here. For example: Wash-Up, Cloakrooms, Pantry, etc.'
+      },
+      prep: {
+        title: 'Big preps day',
+        text: 'Select Yes if you are able to help on the big preparation day before the convention. This will be the Saturday before the start of convention.'
+      },
+      gender: {
+        title: 'Gender',
+        text: 'Used for accommodation and working arrangements.'
+      },
+      convention: {
+        title: 'Convention',
+        text: 'Select the convention you plan to attend. If you wish to attend more than one convention, please fill in a separate form.'
+      },
+      requests: {
+        title: 'Special requests',
+        text: 'Add any information that may help those responsible for convention. For example: Resting bed, Special needs in meeting hall, Special sleeping arrangements.'
+      },
+      meeting: {
+        title: 'Meeting name',
+        text: 'Enter the name of the meeting you attend. For example: Bethanie, Kuilsriver, Grassy Park. Ask the worker in your field if you are not sure.'
+      },
+      email: {
+        title: 'Email address',
+        text: 'A confirmation email will be sent to this address.'
+      }
+    };
 
-  const brothers = [
-     {
-      convention: "Namibia (28-29 Nov)",
-      name: "Deon van Heerden",
-      phone: "27769458969",
-      display: "+27 76 945 8969",
-      email: "deonvanheerden2@gmail.com"
-    },
-    {
-      convention: "Gqeberha (3-6 Dec)",
-      name: "Julian van Wyk",
-      phone: "27723627604",
-      display: "+27 72 362 7604",
-      email: "julianvanwyk@gmail.com"
-    },
-    {
-      convention: "Cape #1 (3-6 Dec) & #2 (10-13 Dec)",
-      name: "Marius Marais",
-      phone: "27834454457",
-      display: "+27 83 445 4457",
-      email: "mariusmarais2008@gmail.com"
-    },
-    {
-      convention: "Durban (10-13 Dec)",
-      name: "Barry Vercueil",
-      phone: "27825583544",
-      display: "+27 82 558 3544",
-      email: "bvercueil@gmail.com"
-    },
-    {
-      convention: "Pretoria #1 (17-20 Dec) & #2 (24-27 Dec)",
-      name: "Andre de Bruyn",
-      phone: "27828280238",
-      display: "+27 82 828 0238",
-      email: "andredebruyn@gmail.com"
-    },
-    {
-      convention: "Bloemfontein (24-27 Dec)",
-      name: "Hannes Marais",
-      phone: "27832257703",
-      display: "+27 83 225 7703",
-      email: "hannes.marais2007@gmail.com"
-    },
-    {
-      convention: "Pretoria Zulu (8-10 Jan)",
-      name: "Dickson Zivambiso",
-      phone: "263773290895",
-      display: "+263 77 329 0895",
-      email: "dzivambiso@gmail.com"
-    }
-  ];
+    function loadEditMode() {
+      const token = serverEditToken || new URLSearchParams(window.location.search).get('edit');
+      if (!token) return;
 
-  let html = `
-    <div class="responsible-box">
-      <h3>Responsible Brothers</h3>
-  `;
+      editToken = token;
+      editMode = true;
+      show('formView');
+      el('mainTitle').textContent = 'Edit Convention Registration';
+      el('submitBtn').disabled = true;
+      el('submitBtn').textContent = 'Loading registration...';
 
-  brothers.forEach(b => {
-    html += `
-      <div style="margin-bottom:20px;">
-        <p><strong>${b.convention}</strong></p>
-        <p>${b.name}</p>
-        <p>
-          <a href="https://wa.me/${b.phone}" class="whatsapp-link" target="_blank">
-            <svg class="whatsapp-icon">
-              <use href="#whatsapp-icon"></use>
-            </svg>
-            ${b.display}
-          </a><br>
-          ✉️ <a href="mailto:${b.email}">${b.email}</a>
-        </p>
-      </div>
-    `;
-  });
+      google.script.run
+        .withSuccessHandler(record => {
+          if (!record) {
+            alert('Registration not found. Please check your edit link.');
+            el('submitBtn').textContent = 'Update Registration';
+            el('submitBtn').disabled = true;
+            return;
+          }
 
-  html += `</div>`;
-
-  container.innerHTML = html;
-}
-
-function cleanSpaces(value) {
-  return value.replace(/\s+/g, ' ').trim();
-}
-
-function formatProperName(value) {
-  if (!value) return '';
-  value = cleanSpaces(value.toLowerCase());
-
-  const lowerWords = ['van', 'der', 'de', 'du', 'le', 'la', 'von'];
-
-  return value.split(' ').map((word, index) => {
-
-    // Handle apostrophes (O'Connor)
-    if (word.includes("'")) {
-      return word
-        .split("'")
-        .map(part => part.charAt(0).toUpperCase() + part.slice(1))
-        .join("'");
-    }
-
-    // Handle McDonald
-    if (word.startsWith('mc') && word.length > 2) {
-      return 'Mc' + word.charAt(2).toUpperCase() + word.slice(3);
-    }
-
-    // Keep certain words lowercase (unless first word)
-    if (index !== 0 && lowerWords.includes(word)) {
-      return word;
+          populateForm(record);
+          el('submitBtn').textContent = 'Update Registration';
+          el('submitBtn').disabled = false;
+        })
+        .withFailureHandler(err => {
+          console.error('EDIT LOAD ERROR:', err);
+          alert('Unable to load registration: ' + (err.message || err));
+          el('submitBtn').textContent = 'Update Registration';
+          el('submitBtn').disabled = true;
+        })
+        .getSubmission(token);
     }
 
-    return word.charAt(0).toUpperCase() + word.slice(1);
+    function populateForm(record) {
+      el('surname').value = record.Surname || '';
+      el('name').value = record.Name || '';
+      el('age').value = record.Age || '';
+      el('jobPreference').value = record['Job preference'] || '';
+      el('specialRequests').value = record['Special requests'] || '';
+      el('meetingName').value = record.Meeting || '';
+      el('email').value = record.Email || '';
 
-  }).join(' ');
-}
+      const radioValues = {
+        sleep: record['Sleeping on grounds'],
+        caravan: record['Using a caravan'],
+        thu: record['Attending Thursday'],
+        fri: record['Attending Friday'],
+        sat: record['Attending Saturday'],
+        sun: record['Attending Sunday'],
+        list: record['Name on working list'],
+        prep: record['Saturday preps help'],
+        gender: record.Gender,
+        meals: record['Staying for evening meals'],
+        convention: record.Convention
+      };
 
-function formatSentenceCase(value) {
-  if (!value) return '';
-  value = cleanSpaces(value.toLowerCase());
-  return value.charAt(0).toUpperCase() + value.slice(1);
-}
+      Object.entries(radioValues).forEach(([name, value]) => {
+        if (!value) return;
 
-function showError(id, message) {
- const q = el(id);
- const err = q.querySelector('.error');
+        const radio = Array.from(document.querySelectorAll(`input[name="${name}"]`))
+          .find(input => input.value === value);
 
- q.classList.add('invalid');
- err.textContent = message;
- err.classList.remove('hidden');
-}
+        if (radio) radio.checked = true;
+      });
 
-function clearErrors() {
- document.querySelectorAll('.question').forEach(q => {
-   q.classList.remove('invalid');
-   const err = q.querySelector('.error');
-   if (err) {
-     err.classList.add('hidden');
-     err.textContent = '';
-   }
- });
-}
-
-function scrollToFirstError() {
- const first = document.querySelector('.question.invalid');
- if (first) {
-   first.scrollIntoView({ behavior: 'smooth', block: 'center' });
- }
-}
-
- function goToReview() {
-if (!VALIDATION_ENABLED) {
-   buildReviewData();
-   return;
- }
-
-clearErrors();
-let hasError = false;
-
-if (!el('surname').value.trim()) {
- showError('q-surname', 'This is a required question');
- hasError = true;
-}
-
-const nameValue = el('name').value.trim();
-
-if (!nameValue) {
-  showError('q-name', 'This is a required question');
-  hasError = true;
-} else if (nameValue.includes(' ')) {
-  showError('q-name', 'Please enter only one first name');
-  hasError = true;
-}
-
-if (!yn('sleep')) {
- showError('q-sleep', 'This is a required question');
- hasError = true;
-}
-
-if (!yn('thu')) {
- showError('q-thu', 'This is a required question');
- hasError = true;
-}
-
-if (!yn('fri')) {
- showError('q-fri', 'This is a required question');
- hasError = true;
-}
-
-if (!yn('sat')) {
- showError('q-sat', 'This is a required question');
- hasError = true;
-}
-
-if (!yn('sun')) {
- showError('q-sun', 'This is a required question');
- hasError = true;
-}
-
-if (!yn('list')) {
- showError('q-list', 'This is a required question');
- hasError = true;
-}
-
-if (!yn('prep')) {
- showError('q-prep', 'This is a required question');
- hasError = true;
-}
-
-if (!yn('gender')) {
- showError('q-gender', 'This is a required question');
- hasError = true;
-}
-
-if (!yn('meals')) {
- showError('q-meals', 'This is a required question');
- hasError = true;
-}
-
-if (!yn('convention')) {
- showError('q-convention', 'Please select one option');
- hasError = true;
-}
-
-if (!el('meetingName').value.trim()) {
- showError('q-meeting', 'This is a required question');
- hasError = true;
-}
-
-if (!el('email').value.trim()) {
- showError('q-email', 'This is a required question');
- hasError = true;
-}
-
-const email = el('email').value.trim();
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    showError('q-email','Enter a valid email');
-    hasError = true;
-  }
-
-if (hasError) {
- scrollToFirstError();
- return;
-}
-
-  buildReviewData();
-}
-
-function buildReviewData() {
-   data = {
-  Surname: formatProperName(el('surname').value),
-  Name: formatProperName(el('name').value),
-  Age: el('age').value.trim(),
-  'Sleeping on grounds': yn('sleep'),
-  'Using a caravan': yn('caravan'),
-  'Attending Thursday': yn('thu'),
-  'Attending Friday': yn('fri'),
-  'Attending Saturday': yn('sat'),
-  'Attending Sunday': yn('sun'),
-  'Name on working list': yn('list'),
-  'Job preference': formatSentenceCase(el('jobPreference').value),
-  'Saturday preps help': yn('prep'),
-  Gender: yn('gender'),
-  'Staying for evening meals': yn('meals'),
-  Convention: yn('convention'),
-  'Special requests': formatSentenceCase(el('specialRequests').value),
-  Meeting: formatProperName(el('meetingName').value),
-  Email: el('email').value.trim()   // untouched
-};
-
-   el('reviewContent').innerHTML = Object.entries(data)
-     .map(([k,v]) => `<div class="row"><strong>${k}</strong><span>${v || '-'}</span></div>`)
-     .join('');
-
-  show('reviewView');
-}
-
- function goBack() {
-show('formView');
- }
-
-function submitForm() {
- const btn = el('submitBtn');
- const btn2 = el('backBtn');
- 
- btn.disabled = true;
- btn2.disabled = true;
-
- google.script.run
-   .withSuccessHandler(() => {
-     btn.disabled = false;
-     btn2.disabled = false;
-
-     show('confirmView');
-     showResponsibleBrothers();
-   })
-   .withFailureHandler(err => {
-     btn.disabled = false;
-     btn2.disabled = false;
-
-     alert(err.message);
-   })
-   .submitData(data);
-}
-
- function show(view) {
-   ['formView', 'reviewView', 'confirmView'].forEach(id =>
-     el(id).classList.add('hidden')
-   );
-   el(view).classList.remove('hidden');
-
-   window.scrollTo({ top: 0, behavior: 'smooth' });
-   
- }
-
-function startNewForm() {
-  const savedEmail = el('email').value;
-  const savedSurname = el('surname').value;
-  const savedSleep = yn('sleep');
-  const savedCaravan = yn('caravan');
-  const savedThu = yn('thu');
-  const savedFri = yn('fri');
-  const savedSat = yn('sat');
-  const savedSun = yn('sun');
-  const savedMeals = yn('meals');
-  const savedConvention = yn('convention');
-  const savedMeeting = el('meetingName').value;
-  
-
-  clearAllInputs();
-  data = {};
-  el('email').value = savedEmail; 
-  el('meetingName').value = savedMeeting; 
-  el('surname').value = savedSurname; 
-
-  if (savedSleep)
-    document.querySelector(`input[name="sleep"][value="${savedSleep}"]`).checked = true;
-
-  if (savedCaravan)
-    document.querySelector(`input[name="caravan"][value="${savedCaravan}"]`).checked = true;
-
-  if (savedThu)
-    document.querySelector(`input[name="thu"][value="${savedThu}"]`).checked = true;
-
-  if (savedFri)
-    document.querySelector(`input[name="fri"][value="${savedFri}"]`).checked = true;
-
-  if (savedSat)
-    document.querySelector(`input[name="sat"][value="${savedSat}"]`).checked = true;
-
-  if (savedSun)
-    document.querySelector(`input[name="sun"][value="${savedSun}"]`).checked = true;
-
-  if (savedMeals)
-    document.querySelector(`input[name="meals"][value="${savedMeals}"]`).checked = true;
-
-  if (savedConvention)
-    document.querySelector(`input[name="convention"][value="${savedConvention}"]`).checked = true;
-
-  show('formView');
-  el('surname').focus();
-}
-
-function clearAllInputs() {
- document.querySelectorAll('input, textarea').forEach(input => {
-   if (input.type === 'radio') input.checked = false;
-   else input.value = '';
- });
-}
-
-window.onload = () => {
- const year = new Date().getFullYear();
- el('mainTitle').textContent = `${year} RSA Conventions`;
- el('surname').focus();
-
-document.querySelectorAll("input, textarea").forEach(elm => {
-  elm.addEventListener("input", () => {
-    const q = elm.closest(".question");
-    if (!q) return;
-
-    q.classList.remove("invalid");
-    const err = q.querySelector(".error");
-    if (err) {
-      err.classList.add("hidden");
-      err.textContent = "";
+      clearErrors();
     }
-  });
-});
 
-};
+    function showResponsibleBrothers() {
+      const container = el('responsibleContact');
+      const brothers = [
+        {
+          convention: 'Namibia (28-29 Nov)',
+          name: 'Williams Mann',
+          phone: '27764927377',
+          display: '+27 76 492 7377',
+          email: 'wvmann@gmail.com'
+        },
+        {
+          convention: 'Gqeberha (3-6 Dec)',
+          name: 'Julian van Wyk',
+          phone: '27723627604',
+          display: '+27 72 362 7604',
+          email: 'julianvanwyk@gmail.com'
+        },
+        {
+          convention: 'Cape #1 (3-6 Dec) & #2 (10-13 Dec)',
+          name: 'Marius Marais',
+          phone: '27834454457',
+          display: '+27 83 445 4457',
+          email: 'mariusmarais2008@gmail.com'
+        },
+        {
+          convention: 'Durban (10-13 Dec)',
+          name: 'Barry Vercueil',
+          phone: '27825583544',
+          display: '+27 82 558 3544',
+          email: 'bvercueil@gmail.com'
+        },
+        {
+          convention: 'Pretoria #1 (17-20 Dec) & #2 (24-27 Dec)',
+          name: 'Andre de Bruyn',
+          phone: '27828280238',
+          display: '+27 82 828 0238',
+          email: 'andredebruyn@gmail.com'
+        },
+        {
+          convention: 'Bloemfontein (24-27 Dec)',
+          name: 'Hannes Marais',
+          phone: '27832257703',
+          display: '+27 83 225 7703',
+          email: 'hannes.marais2007@gmail.com'
+        },
+        {
+          convention: 'Pretoria Zulu (8-10 Jan)',
+          name: 'Dickson Zivambiso',
+          phone: '263773290895',
+          display: '+263 77 329 0895',
+          email: 'dzivambiso@gmail.com'
+        }
+      ];
 
-const helpContent = {
-  surname: {
-    title: "Surname",
-    text: "Enter your family name exactly as you normally use it."
-  },
+      let html = '<div class="responsible-box"><h3>Responsible Brothers</h3>';
 
-  name: {
-    title: "Name",
-    text: "Enter only your first name. Do not include middle names."
-  },
+      brothers.forEach(brother => {
+        html += `
+          <div style="margin-bottom:20px;">
+            <p><strong>${brother.convention}</strong></p>
+            <p>${brother.name}</p>
+            <p>
+              <a href="https://wa.me/${brother.phone}" class="whatsapp-link" target="_blank" rel="noopener">
+                <svg class="whatsapp-icon"><use href="#whatsapp-icon"></use></svg>
+                ${brother.display}
+              </a><br>
+              ✉️ <a href="mailto:${brother.email}">${brother.email}</a>
+            </p>
+          </div>
+        `;
+      });
 
-  sleep: {
-    title: "Sleep on grounds",
-    text: "Select Yes if you will stay overnight at the convention grounds."
-  },
+      html += '</div>';
+      container.innerHTML = html;
+    }
 
-  caravan: {
-    title: "Caravan or Tent",
-    text: "Select Yes if you will bring a caravan or tent."
-  },
+    function cleanSpaces(value) {
+      return value.replace(/\s+/g, ' ').trim();
+    }
 
-  meals: {
-    title: "Evening meals",
-    text: "Select Yes if you plan to stay for the evening meals at convention."
-  },
+    function formatProperName(value) {
+      if (!value) return '';
+      value = cleanSpaces(value.toLowerCase());
 
-  age:{
-  title:"Age",
-  text:"Enter your age in years. Age is used to help assign suitable duties. Technical tasks are generally not assigned to children, and physically demanding tasks are usually not assigned to the elderly."
-},
+      const lowerWords = ['van', 'der', 'de', 'du', 'le', 'la', 'von'];
 
-thu:{
-  title:"Thursday",
-  text:"Select Yes if you will attend the Thursday meetings."
-},
+      return value.split(' ').map((word, index) => {
+        if (word.includes("'")) {
+          return word.split("'")
+            .map(part => part.charAt(0).toUpperCase() + part.slice(1))
+            .join("'");
+        }
 
-fri:{
-  title:"Friday",
-  text:"Select Yes if you will attend the Friday meetings."
-},
+        if (word.startsWith('mc') && word.length > 2) {
+          return 'Mc' + word.charAt(2).toUpperCase() + word.slice(3);
+        }
 
-sat:{
-  title:"Saturday",
-  text:"Select Yes if you will attend the Saturday meetings."
-},
+        if (index !== 0 && lowerWords.includes(word)) {
+          return word;
+        }
 
-sun:{
-  title:"Sunday",
-  text:"Select Yes if you will attend the Sunday meetings."
-},
+        return word.charAt(0).toUpperCase() + word.slice(1);
+      }).join(' ');
+    }
 
-list:{
-  title:"Working list",
-  text:"Select Yes if you wish to have a convention duty."
-},
+    function formatSentenceCase(value) {
+      if (!value) return '';
+      value = cleanSpaces(value.toLowerCase());
+      return value.charAt(0).toUpperCase() + value.slice(1);
+    }
 
-job:{
-  title:"Job preference",
-  text:"If you have a preferred duty, enter it here. For example: Wash-Up, Cloakrooms, Pantry, etc."
-},
+    function escapeHtml(value) {
+      return String(value).replace(/[&<>"']/g, character => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+      })[character]);
+    }
 
-prep:{
-  title:"Big preps day",
-  text:"Select Yes if you are able to help on the big preparation day before the convention. This will be the Saturday before the start of convention."
-},
+    function showError(questionId, message) {
+      const question = el(questionId);
+      const error = question.querySelector('.error');
 
-gender:{
-  title:"Gender",
-  text:"Used for accommodation and working arrangements."
-},
+      question.classList.add('invalid');
+      error.textContent = message;
+      error.classList.remove('hidden');
+    }
 
-convention:{
-  title:"Convention",
-  text:"Select the convention you plan to attend. If you wish to attend more than one convention, please fill in a seperate form."
-},
+    function clearErrors() {
+      document.querySelectorAll('.question').forEach(question => {
+        question.classList.remove('invalid');
+        const error = question.querySelector('.error');
 
-requests:{
-  title:"Special requests",
-  text:"Add any information that may help those responsible for convention. For example: Resting bed, Special needs in meeting hall, Special sleeping arrangements."
-},
+        if (error) {
+          error.classList.add('hidden');
+          error.textContent = '';
+        }
+      });
+    }
 
-meeting:{
-  title:"Meeting name",
-  text:"Enter the name of the meeting you attend. For example: Bethanie, Kuilsriver, Grassy Park. Ask the worker in your field if you are not sure."
-},
+    function scrollToFirstError() {
+      const firstError = document.querySelector('.question.invalid');
+      if (firstError) {
+        firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
 
-email:{
-  title:"Email address",
-  text:"A confirmation email will be sent to this address."
-}
+    function goToReview() {
+      if (!VALIDATION_ENABLED) {
+        buildReviewData();
+        return;
+      }
 
-};
+      clearErrors();
+      let hasError = false;
 
-function openHelp(key){
-  const info = helpContent[key];
-  if(!info) return;
+      if (!el('surname').value.trim()) {
+        showError('q-surname', 'This is a required question');
+        hasError = true;
+      }
 
-  document.getElementById("helpTitle").textContent = info.title;
-  document.getElementById("helpText").textContent = info.text;
-  document.getElementById("helpModal").style.display = "flex";
-}
+      const nameValue = el('name').value.trim();
+      if (!nameValue) {
+        showError('q-name', 'This is a required question');
+        hasError = true;
+      } else if (nameValue.includes(' ')) {
+        showError('q-name', 'Please enter only one first name');
+        hasError = true;
+      }
 
-function closeHelp(){
-  document.getElementById("helpModal").style.display = "none";
-}
+      const requiredRadios = [
+        ['sleep', 'q-sleep', 'This is a required question'],
+        ['thu', 'q-thu', 'This is a required question'],
+        ['fri', 'q-fri', 'This is a required question'],
+        ['sat', 'q-sat', 'This is a required question'],
+        ['sun', 'q-sun', 'This is a required question'],
+        ['list', 'q-list', 'This is a required question'],
+        ['prep', 'q-prep', 'This is a required question'],
+        ['gender', 'q-gender', 'This is a required question'],
+        ['meals', 'q-meals', 'This is a required question'],
+        ['convention', 'q-convention', 'Please select one option']
+      ];
 
+      requiredRadios.forEach(([radioName, questionId, message]) => {
+        if (!yn(radioName)) {
+          showError(questionId, message);
+          hasError = true;
+        }
+      });
+
+      if (!el('meetingName').value.trim()) {
+        showError('q-meeting', 'This is a required question');
+        hasError = true;
+      }
+
+      const email = el('email').value.trim();
+      if (!email) {
+        showError('q-email', 'This is a required question');
+        hasError = true;
+      } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        showError('q-email', 'Enter a valid email');
+        hasError = true;
+      }
+
+      if (hasError) {
+        scrollToFirstError();
+        return;
+      }
+
+      buildReviewData();
+    }
+
+    function editRegistration() {
+      if (!editToken) {
+        alert('Registration reference is missing.');
+        return;
+      }
+
+      const anotherFormButton = document.getElementById('submitAnotherFormBtn');
+anotherFormButton.disabled = true;
+
+      const button = el('editRegistrationBtn');
+      button.disabled = true;
+      button.textContent = 'Loading registration...';
+
+      google.script.run
+        .withSuccessHandler(record => {
+          button.disabled = false;
+          anotherFormButton.disabled = false;
+          button.textContent = 'Edit My Registration';
+
+          if (!record) {
+            alert('Registration could not be found.');
+            return;
+          }
+
+          editMode = true;
+          populateForm(record);
+          el('mainTitle').textContent = 'Edit Convention Registration';
+          el('submitBtn').textContent = 'Update Registration';
+          el('submitBtn').disabled = false;
+          show('formView');
+        })
+        .withFailureHandler(err => {
+          button.disabled = false;
+          anotherFormButton.disabled = false;
+          button.textContent = 'Edit My Registration';
+          alert('Unable to load registration: ' + (err.message || err));
+        })
+        .getSubmission(editToken);
+    }
+
+    function buildReviewData() {
+      data = {
+        Surname: formatProperName(el('surname').value),
+        Name: formatProperName(el('name').value),
+        Age: el('age').value.trim(),
+        'Sleeping on grounds': yn('sleep'),
+        'Using a caravan': yn('caravan'),
+        'Attending Thursday': yn('thu'),
+        'Attending Friday': yn('fri'),
+        'Attending Saturday': yn('sat'),
+        'Attending Sunday': yn('sun'),
+        'Name on working list': yn('list'),
+        'Job preference': formatSentenceCase(el('jobPreference').value),
+        'Saturday preps help': yn('prep'),
+        Gender: yn('gender'),
+        'Staying for evening meals': yn('meals'),
+        Convention: yn('convention'),
+        'Special requests': formatSentenceCase(el('specialRequests').value),
+        Meeting: formatProperName(el('meetingName').value),
+        Email: el('email').value.trim()
+      };
+
+      el('reviewContent').innerHTML = Object.entries(data)
+        .map(([key, value]) => `<div class="row"><strong>${escapeHtml(key)}</strong><span>${escapeHtml(value || '-')}</span></div>`)
+        .join('');
+
+      show('reviewView');
+    }
+
+    function goBack() {
+      show('formView');
+    }
+
+    function submitForm() {
+      const submitButton = el('submitBtn');
+      const backButton = el('backBtn');
+      const wasEditing = editMode;
+
+      submitButton.disabled = true;
+      backButton.disabled = true;
+
+      const successHandler = result => {
+        try {
+          if (!result) {
+            throw new Error('No response was returned by the registration service.');
+          }
+
+          if (wasEditing) {
+            if (result.success !== true) {
+              throw new Error('The registration update was not confirmed.');
+            }
+          } else {
+            if (!result.token) {
+              throw new Error('No registration token was returned.');
+            }
+            editToken = result.token;
+          }
+
+          el('successMessage').textContent = wasEditing
+            ? 'Your registration has been successfully updated.'
+            : 'Your registration has been successfully submitted.';
+
+          show('confirmView');
+          showResponsibleBrothers();
+        } catch (err) {
+          console.error('SUCCESS HANDLER ERROR:', err);
+          alert('The registration was saved, but the confirmation screen could not be displayed: ' + err.message);
+        } finally {
+          submitButton.disabled = false;
+          backButton.disabled = false;
+        }
+      };
+
+      const failureHandler = err => {
+        console.error('SUBMISSION ERROR:', err);
+        submitButton.disabled = false;
+        backButton.disabled = false;
+        alert('Submission failed: ' + (err.message || err));
+      };
+
+      if (wasEditing) {
+        google.script.run
+          .withSuccessHandler(successHandler)
+          .withFailureHandler(failureHandler)
+          .updateSubmission(editToken, data);
+      } else {
+        google.script.run
+          .withSuccessHandler(successHandler)
+          .withFailureHandler(failureHandler)
+          .submitData(data);
+      }
+    }
+
+    function show(viewId) {
+      ['formView', 'reviewView', 'confirmView'].forEach(id => {
+        el(id).classList.add('hidden');
+      });
+
+      el(viewId).classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function startNewForm() {
+      const savedValues = {
+        email: el('email').value,
+        surname: el('surname').value,
+        sleep: yn('sleep'),
+        caravan: yn('caravan'),
+        thu: yn('thu'),
+        fri: yn('fri'),
+        sat: yn('sat'),
+        sun: yn('sun'),
+        meals: yn('meals'),
+        convention: yn('convention'),
+        meeting: el('meetingName').value
+      };
+
+      editToken = null;
+      editMode = false;
+      data = {};
+
+      el('submitBtn').textContent = 'Submit';
+      el('submitBtn').disabled = false;
+      el('mainTitle').textContent = new Date().getFullYear() + ' RSA Conventions';
+
+      window.history.replaceState({}, document.title, window.location.pathname);
+      clearAllInputs();
+
+      el('email').value = savedValues.email;
+      el('meetingName').value = savedValues.meeting;
+      el('surname').value = savedValues.surname;
+
+      ['sleep', 'caravan', 'thu', 'fri', 'sat', 'sun', 'meals', 'convention'].forEach(name => {
+        const value = savedValues[name];
+        if (!value) return;
+
+        const radio = document.querySelector(`input[name="${name}"][value="${value}"]`);
+        if (radio) radio.checked = true;
+      });
+
+      clearErrors();
+      show('formView');
+      el('surname').focus();
+    }
+
+    function clearAllInputs() {
+      document.querySelectorAll('input, textarea').forEach(input => {
+        if (input.type === 'radio') {
+          input.checked = false;
+        } else {
+          input.value = '';
+        }
+      });
+    }
+
+    function openHelp(key) {
+      const info = helpContent[key];
+      if (!info) return;
+
+      el('helpTitle').textContent = info.title;
+      el('helpText').textContent = info.text;
+      el('helpModal').style.display = 'flex';
+    }
+
+    function closeHelp() {
+      el('helpModal').style.display = 'none';
+    }
+
+    window.onload = () => {
+      el('mainTitle').textContent = `${new Date().getFullYear()} RSA Conventions`;
+
+      document.querySelectorAll('input, textarea').forEach(input => {
+        input.addEventListener('input', () => {
+          const question = input.closest('.question');
+          if (!question) return;
+
+          question.classList.remove('invalid');
+          const error = question.querySelector('.error');
+          if (error) {
+            error.classList.add('hidden');
+            error.textContent = '';
+          }
+        });
+      });
+
+      loadEditMode();
+    };
   </script>
 
   <div id="helpModal">
     <div class="box">
       <h3 id="helpTitle"></h3>
       <p id="helpText"></p>
-      <button onclick="closeHelp()">Close</button>
+      <button type="button" onclick="closeHelp()">Close</button>
     </div>
   </div>
-
-
 </body>
-
 </html>
